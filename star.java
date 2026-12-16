@@ -1,17 +1,12 @@
 import java.util.*;
 
-public static void main(String args[]){
-    Scanner sc=new Scanner(System.in);
-
-    System.out.print("Enter breadth:");
-    int bd=sc.nextInt();
-
-    System.out.print("Enter length: ");
-    int len=sc.nextInt();
+class star{
+    int len, bd;
+    star(int len,int bd){
 
     for(int i=0;i<bd;i++){
         for(int j=0;j<len;j++){
-            if(i==0||i==bd-1||j==0||j==len-1){
+            if(i==0||i==bd-1||j==0||j==len-1||i==j){
             System.out.print("*");
         }
     
@@ -21,5 +16,11 @@ public static void main(String args[]){
     }
     System.out.println();
 }
-  
+}
+
+public static void main(String args[]){
+
+    star s1=new star(5,5);
+
+}
 }
