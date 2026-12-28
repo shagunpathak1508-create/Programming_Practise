@@ -1,5 +1,5 @@
 public static void main(String args[]) {
-    int[] arr={-5, -2, -10};
+    int[] arr={5, 8, 8, 3};
 
 
     int largest=Integer.MIN_VALUE;
@@ -11,14 +11,15 @@ public static void main(String args[]) {
             largest=arr[i];
         
         }
-        else if(arr[i]==largest){
+        else if(arr[i]>sec_largest && arr[i]!=largest){
+            sec_largest=arr[i];
             largest=largest;
         }
     }
 
+
     if(sec_largest>Integer.MIN_VALUE){
         System.out.println(sec_largest);
-
     }
     else{
         System.out.println("NO SECOND LARGEST DISTINCT ELEMENT");
