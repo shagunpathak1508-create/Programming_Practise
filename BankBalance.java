@@ -7,23 +7,24 @@ public class BankBalance {
 
     }
 
-    double deposit(double dep){
+    boolean deposit(double dep){
         if(dep>0){
-            return balance+=dep;
+            balance+=dep;
+            return true;
         }
         else{
-            return balance;
+            return false;
         }
     }
 
-    double withdraw(double wdr){
+    boolean withdraw(double wdr){
         if(wdr<=balance && wdr>0){
-            return balance-=wdr;
+            balance-=wdr;
+            return true;
         }
         else{
-            return balance;
-        }
-        
+            return false;
+        }    
     }
 
     void displayBalance(){
@@ -44,6 +45,7 @@ public class BankBalance {
 
         BankBalance b1=new BankBalance(50000);
         int option=0;
+        double amount;
     while(option!=4){
        b1.displayMenu();
 
@@ -56,18 +58,25 @@ public class BankBalance {
         }
         else if(option==2){
             System.out.println("Enter Amount:");
-            b1.withdraw(sc.nextInt());
+            amount=sc.nextDouble();
 
-            System.out.println("Current balance:");
-            b1.displayBalance();
-        
+             if(b1.withdraw(amount)==true){
+                System.out.println("Success!");
+             }
+             else{
+                System.out.println("Failed!");
+             }
         }
         else if(option==3){
             System.out.println("Enter Amount:");
-            b1.deposit(sc.nextInt());
-            
-            System.out.println("Current balance:");
-            b1.displayBalance();
+            amount=sc.nextDouble();
+
+            if(b1.deposit(amount)==true){
+                System.out.println("Success!");
+            }
+            else{
+                System.out.println("Failed!");
+            }
         
         }
         else if(option==4){
